@@ -10,6 +10,10 @@ on:
 jobs:
   run-tests:
     runs-on: ubuntu-latest
+    #bài2
+strategy:
+  matrix:
+    browser: [chrome, firefox]
 
     steps:
       - name: Checkout code
@@ -23,7 +27,8 @@ jobs:
           cache: maven
 
       - name: Run Tests
-        run: mvn clean test
+        #bài2
+        run: mvn clean test -Dbrowser=${{ matrix.browser }}
 
       - name: Upload results
         if: always()
