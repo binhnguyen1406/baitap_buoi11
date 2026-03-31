@@ -27,7 +27,7 @@ jobs:
           cache: maven
 
       - name: Run Tests
-        run: mvn clean test -Dbrowser=${{ matrix.browser }}
+        run: mvn clean test
 
       - name: Upload results
         if: always()
